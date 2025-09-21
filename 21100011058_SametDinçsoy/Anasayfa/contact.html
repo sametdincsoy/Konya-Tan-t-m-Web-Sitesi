@@ -1,0 +1,49 @@
+                        </ul>
+                        <!-- Login & Register Buttons -->
+                        <div class="ms-3" id="auth-buttons">
+                            <a href="login.html" class="btn btn-success me-2" id="login-btn">Login</a>
+                            <a href="register.html" class="btn btn-success" id="register-btn">Register</a>
+                        </div>
+                        <!-- Profile & Logout Buttons (hidden by default) -->
+                        <div class="ms-3 d-none" id="user-buttons">
+                            <a href="profile.html" class="btn btn-success me-2" id="profile-btn">Profile</a>
+                            <a href="#" class="btn btn-danger" id="logout-btn">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+        <!-- Bootstrap core JS-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Core theme JS-->
+        <script src="js/scripts.js"></script>
+        <!-- Auth Script -->
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                updateAuthButtons();
+            });
+
+            function updateAuthButtons() {
+                const isLoggedIn = sessionStorage.getItem('isLoggedIn') === 'true';
+                const authButtons = document.getElementById('auth-buttons');
+                const userButtons = document.getElementById('user-buttons');
+                
+                if (isLoggedIn) {
+                    authButtons.classList.add('d-none');
+                    userButtons.classList.remove('d-none');
+                } else {
+                    authButtons.classList.remove('d-none');
+                    userButtons.classList.add('d-none');
+                }
+            }
+
+            document.getElementById('logout-btn').addEventListener('click', function(e) {
+                e.preventDefault();
+                sessionStorage.removeItem('isLoggedIn');
+                sessionStorage.removeItem('username');
+                updateAuthButtons();
+                window.location.href = 'index.html';
+            });
+        </script>
+    </body>
+</html> 

@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Admin Panel - KonyaGuide" />
+    <meta name="author" content="" />
+    <title>Admin Panel - KonyaGuide</title>
+    <!-- Favicon-->
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+    <!-- Bootstrap icons-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
+    <!-- Core theme CSS (includes Bootstrap)-->
+    <link href="css/styles.css" rel="stylesheet" />
+    <style>
+        .admin-option {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .admin-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .cuisine-item {
+            border: 1px solid #dee2e6;
+            border-radius: 0.25rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .cuisine-item img {
+            max-width: 100px;
+            max-height: 100px;
+            object-fit: cover;
+        }
+        .action-buttons .btn {
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body class="d-flex flex-column">
+    <main class="flex-shrink-0">
+        <!-- Navigation-->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container px-5">
+                <a class="navbar-brand" href="index.html">KonyaGuide Admin</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Back to Site</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#" id="logout-btn">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Admin Panel Header -->
+        <header class="py-5">
+            <div class="container px-5">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 col-xxl-6">
+                        <div class="text-center my-5">
+                            <h1 class="fw-bolder mb-3">Admin Panel</h1>
+                            <p class="lead fw-normal text-muted mb-4">Manage your website content</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Admin Options -->
+        <section class="py-5">
+            <div class="container px-5">
+                <div class="row gx-5 justify-content-center">
+                    <div class="col-lg-10">
+                        <div class="row gx-5">
+                            <!-- Cuisine Management -->
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100 admin-option" data-section="cuisine-section">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-egg-fried display-1 mb-3"></i>
+                                        <h2 class="card-title">Cuisine Management</h2>
+                                        <p class="card-text">Manage cuisine-related content, add new dishes, edit existing ones, and more.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Comments Management -->
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100 admin-option" data-section="comments-section">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-chat-dots display-1 mb-3"></i>
+                                        <h2 class="card-title">Comments Management</h2>
+                                        <p class="card-text">Manage user comments, moderate content, and handle user feedback.</p>
+                                    </div>
+                                </div>
+                            </div>
+                           
+                            
+                            <!-- Places Management -->
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100 admin-option" data-section="places-section">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-geo-alt display-1 mb-3"></i>
+                                        <h2 class="card-title">Places Management</h2>
+                                        <p class="card-text">Add, edit, and manage places under different categories.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Things to Do Management -->
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100 admin-option" data-section="things-section">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-list-check display-1 mb-3"></i>
+                                        <h2 class="card-title">Things to Do Management</h2>
+                                        <p class="card-text">Manage things to do activities, edit descriptions and images.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- User Management -->
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100 admin-option" data-section="users-section">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-people display-1 mb-3"></i>
+                                        <h2 class="card-title">User Management</h2>
+                                        <p class="card-text">Manage user accounts, permissions, and access.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cuisine Management Section -->
+                        <div id="cuisine-section" class="content-section">
+                            <!-- Add/Edit Form -->
+                            <div class="row gx-5 justify-content-center mb-5">
+                                <div class="col-lg-8">
+                                    <div class="card shadow border-0 rounded-lg">
+                                        <div class="card-header">
+                                            <h3 class="text-center font-weight-light my-4" id="formTitle">Add New Cuisine Item</h3>
+                                        </div>
+                                        <div class="card-body">
+                                            <form id="cuisineForm">
+                                                <input type="hidden" id="cuisine_id" name="cuisine_id">
+                                                <div class="mb-3">
+                                                    <label class="form-label" for="yemek_adi">Dish Name</label>
+                                                    <input class="form-control" id="yemek_adi" name="yemek_adi" type="text" required />
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label" for="yemek_resmi">Image Path</label>
+                                                    <input class="form-control" id="yemek_resmi" name="yemek_resmi" type="text" required 
+                                                           onchange="validateImagePath(this)" />
+                                                    <small class="text-muted">Enter the image path (e.g., Mekanlar/cuisine/indir.jpg)</small>
+                                                    <div id="imagePreview" class="mt-2" style="display: none;">
+                                                        <img src="" alt="Preview" class="img-fluid" style="max-height: 200px;">
+                                                    </div>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label" for="yemek_aciklama">Dish Description</label>
+                                                    <textarea class="form-control" id="yemek_aciklama" name="yemek_aciklama" rows="4" required></textarea>
+                                                </div>
+                                                <div class="d-flex align-items-center justify-content-center mt-4 mb-0">
+                                                    <button class="btn btn-primary" type="submit" id="submitBtn">Add Dish</button>
+                                                    <button class="btn btn-secondary ms-2" type="button" id="cancelBtn" style="display: none;">Cancel</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Cuisine List -->
+                            <div class="row gx-5 justify-content-center">
+                                <div class="col-lg-8">
+                                    <h3 class="mb-4">Existing Cuisine Items</h3>
+                                    <div id="cuisineList">
+                                        <!-- Cuisine items will be loaded here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Comments Management Section -->
+                        <div id="comments-section" class="content-section">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="card shadow-lg border-0 rounded-lg mb-5">
+                                        <div class="card-header">
+                                            <h3 class="text-center font-weight-light my-4">Comment Moderation</h3>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="tab-content" id="commentTabsContent">
+                                                <div class="tab-pane fade show active" id="pending" role="tabpanel">
+                                                    <div id="pending-comments">
+                                                        <div class="text-center">
+                                                            <div class="spinner-border text-primary" role="status">
+                                                                <span class="visually-hidden">Loading...</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        
+
+                        <!-- Places Management Section -->
+                        <div id="places-section" class="content-section">
+                            <div class="row gx-5 justify-content-center">
+                                <div class="col-lg-8">
+                                    <div class="card shadow border-0 rounded-lg">
+                                        <div class="card-header">
+                                            <h3 class="text-center font-weight-light my-4">Manage Places</h3>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-4">
+                                                <label class="form-label" for="place_category">Select Category</label>
+                                                <select class="form-select" id="place_category" name="place_category" required>
+                                                    <option value="">Choose a category...</option>
+                                                </select>
+                                            </div>
+                                            <div id="placesList">
+                                                <!-- Places will be loaded here -->
+                                            </div>
+                                            <div class="text-center mt-4">
+                                                <button class="btn btn-primary" id="addPlaceBtn">Add New Place</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Things to Do Management Section -->
+                        <div id="things-section" class="content-section">
+                            <div class="row gx-5 justify-content-center">
+                                <div class="col-lg-8">
+                                    <div class="card shadow border-0 rounded-lg">
+                                        <div class="card-header">
+                                            <h3 class="text-center font-weight-light my-4">Things to Do Management</h3>
+                                        </div>
+                                        <div class="card-body">
+                                            <div id="thingsList">
+                                                <!-- Things to do items will be loaded here -->
+                                            </div>
+                                            <div class="text-center mt-4">
+                                                <button class="btn btn-primary" id="addThingBtn">Add New Activity</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- User Management Section -->
+                        <div id="users-section" class="content-section">
+                            <div class="row gx-5 justify-content-center">
+                                <div class="col-lg-8">
+                                    <div class="card shadow border-0 rounded-lg">
+                                        <div class="card-header">
+                                            <h3 class="text-center font-weight-light my-4">User Management</h3>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="table-responsive">
+                                                <table class="table table-hover">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>ID</th>
+                                                            <th>Username</th>
+                                                            <th>Email</th>
+                                                            <th>Actions</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="usersList">
+                                                        <!-- Users will be loaded here -->
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer-->
+    <footer class="bg-dark py-4 mt-auto">
+        <div class="container px-5">
+            <div class="row align-items-center justify-content-between flex-column flex-sm-row">
+                <div class="col-auto"><div class="small m-0 text-white">Copyright &copy; KonyaGuide 2024</div></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap core JS-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Core theme JS-->
+    <script src="js/scripts.js"></script>
+    <script>
+        // Global showSection function
+        function showSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            
+            // If the section is already active, hide it
+            if (section.classList.contains('active')) {
+                section.classList.remove('active');
+                return;
+            }
+            
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            section.classList.add('active');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is admin
+            const username = sessionStorage.getItem('username');
+            if (username !== 'jax') {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Add click event listeners to admin options
+            document.querySelectorAll('.admin-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const sectionId = this.getAttribute('data-section');
+                    const section = document.getElementById(sectionId);
+                    
+                    // If the section is already active, just hide it
+                    if (section.classList.contains('active')) {
+                        showSection(sectionId);
+                        return;
+                    }
+                    
+                    // Show and load data for the selected section
+                    showSection(sectionId);
+                    if (sectionId === 'cuisine-section') {
+                        loadCuisineItems();
+                    } else if (sectionId === 'comments-section') {
+                        loadPendingComments();
+                    } else if (sectionId === 'places-section') {
+                        loadCategories(); // Load categories for the dropdown
+                    } else if (sectionId === 'users-section') {
+                        loadUsers();
+                    } else if (sectionId === 'things-section') {
+                        loadThingsToDo();
+                    }
+                });
+            });
+
+            // Handle comment tab changes
+            document.querySelectorAll('#commentTabs button').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const target = this.getAttribute('data-bs-target').substring(1);
+                    if (target === 'pending') {
+                        loadPendingComments();
+                    } else if (target === 'approved') {
+                        loadApprovedComments();
+                    } else if (target === 'replies') {
+                        loadCommentReplies();
+                    }
+                });
+            });
+
+            // Load initial data
+            loadCategories();
+
+            // Handle form submission
+            const form = document.getElementById('cuisineForm');
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const formData = new FormData(form);
+                
+                // Fix image path format before sending
+                let imagePath = formData.get('yemek_resmi');
+                // Remove leading slash and normalize path
+                imagePath = imagePath.replace(/^\/+/, '').replace(/\\/g, '/');
+                formData.set('yemek_resmi', imagePath);
+                
+                formData.append('username', sessionStorage.getItem('username'));
+                
+                const cuisineId = document.getElementById('cuisine_id').value;
+                const isEdit = cuisineId !== '';
+                
+                try {
+                    const submitButton = document.getElementById('submitBtn');
+                    const originalButtonText = submitButton.textContent;
+                    submitButton.disabled = true;
+                    submitButton.textContent = isEdit ? 'Updating...' : 'Adding...';
+                    
+                    const response = await fetch(isEdit ? 'update_cuisine.php' : 'add_cuisine.php', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (result.status === 'success') {
+                        alert(isEdit ? 'Dish updated successfully!' : 'Dish added successfully!');
+                        form.reset();
+                        resetForm();
+                        loadCuisineItems();
+                    } else {
+                        alert('Error: ' + result.message);
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('An error occurred. Please check the console for details.');
+                } finally {
+                    const submitButton = document.getElementById('submitBtn');
+                    submitButton.disabled = false;
+                    submitButton.textContent = isEdit ? 'Update Dish' : 'Add Dish';
+                }
+            });
+
+            // Handle cancel button
+            document.getElementById('cancelBtn').addEventListener('click', function() {
+                form.reset();
+                resetForm();
+            });
+
+            // Handle logout
+            document.getElementById('logout-btn').addEventListener('click', function(e) {
+                e.preventDefault();
+                sessionStorage.removeItem('isLoggedIn');
+                sessionStorage.removeItem('username');
+                window.location.href = 'index.html';
+            });
+
+            // Function to load cuisine items
+            async function loadCuisineItems() {
+                try {
+                    const response = await fetch('get_cuisine_data.php');
+                    const data = await response.json();
+                    
+                    if (data.status === 'success') {
+                        const cuisineList = document.getElementById('cuisineList');
+                        cuisineList.innerHTML = '';
+                        
+                        data.data.forEach(cuisine => {
+                            const cuisineItem = document.createElement('div');
+                            cuisineItem.className = 'cuisine-item';
+                            cuisineItem.innerHTML = `
+                                <div class="row align-items-center">
+                                    <div class="col-md-2">
+                                        <img src="${cuisine.yemek_resmi}" alt="${cuisine.yemek_adi}" class="img-fluid" onerror="this.src='assets/img/no-image.jpg'">
+                                    </div>
+                                    <div class="col-md-7">
+                                        <h5>${cuisine.yemek_adi}</h5>
+                                        <p class="mb-0">${cuisine.yemek_aciklama}</p>
+                                        <small class="text-muted">Image Path: ${cuisine.yemek_resmi}</small>
+                                    </div>
+                                    <div class="col-md-3 action-buttons">
+                                        <button class="btn btn-sm btn-primary edit-btn" data-id="${cuisine.id}">Edit</button>
+                                        <button class="btn btn-sm btn-danger delete-btn" data-id="${cuisine.id}">Delete</button>
+                                    </div>
+                                </div>
+                            `;
+                            cuisineList.appendChild(cuisineItem);
+                        });
+
+                        // Add event listeners for edit and delete buttons
+                        document.querySelectorAll('.edit-btn').forEach(btn => {
+                            btn.addEventListener('click', function() {
+                                const id = this.getAttribute('data-id');
+                                const item = data.data.find(item => item.id == id);
+                                if (item) {
+                                    editCuisineItem(id, item);
+                                }
+                            });
+                        });
+
+                        document.querySelectorAll('.delete-btn').forEach(btn => {
+                            btn.addEventListener('click', function() {
+                                const id = this.getAttribute('data-id');
+                                deleteCuisineItem(id);
+                            });
+                        });
+                    }
+                } catch (error) {
+                    console.error('Error loading cuisine items:', error);
+                    alert('Error loading cuisine items. Please check the console for details.');
+                }
+            }
+
+            // Function to edit cuisine item
+            function editCuisineItem(id, item) {
+                document.getElementById('cuisine_id').value = id;
+                document.getElementById('yemek_adi').value = item.yemek_adi;
+                // Remove leading slash from image path when editing
+                document.getElementById('yemek_resmi').value = item.yemek_resmi.replace(/^\/+/, '');
+                document.getElementById('yemek_aciklama').value = item.yemek_aciklama;
+                
+                document.getElementById('formTitle').textContent = 'Edit Cuisine Item';
+                document.getElementById('submitBtn').textContent = 'Update Dish';
+                document.getElementById('cancelBtn').style.display = 'inline-block';
+                
+                // Scroll to form
+                document.querySelector('.card').scrollIntoView({ behavior: 'smooth' });
+            }
+
+            // Function to delete cuisine item
+            async function deleteCuisineItem(id) {
+                if (confirm('Are you sure you want to delete this dish?')) {
+                    try {
+                        const formData = new FormData();
+                        formData.append('cuisine_id', id);
+                        formData.append('username', sessionStorage.getItem('username'));
+                        
+                        const response = await fetch('delete_cuisine.php', {
+                            method: 'POST',
+                            body: formData
+                        });
+                        
+                        const result = await response.json();
+                        
+                        if (result.status === 'success') {
+                            alert('Dish deleted successfully!');
+                            loadCuisineItems();
+                        } else {
+                            alert('Error: ' + result.message);
+                        }
+                    } catch (error) {
+                        console.error('Error:', error);
+                        alert('An error occurred while deleting the dish.');
+                    }
+                }
+            }
+
+            // Function to reset form
+            function resetForm() {
+                document.getElementById('cuisine_id').value = '';
+                document.getElementById('formTitle').textContent = 'Add New Cuisine Item';
+                document.getElementById('submitBtn').textContent = 'Add Dish';
+                document.getElementById('cancelBtn').style.display = 'none';
+            }
+
+            // Function to load pending comments
+            async function loadPendingComments() {
+                try {
+                    const response = await fetch('get_pending_comments.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: 'username=' + sessionStorage.getItem('username')
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        const pendingComments = document.getElementById('pending-comments');
+                        if (data.comments && data.comments.length > 0) {
+                            let html = '';
+                            data.comments.forEach(comment => {
+                                html += `
+                                    <div class="card mb-3">
+                                        <div class="card-body">
+                                            <h5 class="card-title">${comment.mekan_adi}</h5>
+                                            <h6 class="card-subtitle mb-2 text-muted">
+                                                ${comment.kullanici_adi} - ${comment.yorum_tarihi}
+                                                <span class="badge ${comment.type === 'reply' ? 'bg-info' : 'bg-primary'} ms-2">
+                                                    ${comment.type === 'reply' ? 'Reply' : 'Comment'}
+                                                </span>
+                                            </h6>
+                                            <p class="card-text">${comment.yorum_metni}</p>
+                                            <div class="btn-group">
+                                                <button class="btn btn-success btn-sm" onclick="moderateComment(${comment.yorum_id}, 'approved', '${comment.type}')">Approve</button>
+                                                <button class="btn btn-danger btn-sm" onclick="moderateComment(${comment.yorum_id}, 'rejected', '${comment.type}')">Reject</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `;
+                            });
+                            pendingComments.innerHTML = html;
+                        } else {
+                            pendingComments.innerHTML = '<div class="alert alert-info">No pending comments to moderate.</div>';
+                        }
+                    } else {
+                        pendingComments.innerHTML = '<div class="alert alert-danger">Error loading comments: ' + data.message + '</div>';
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    document.getElementById('pending-comments').innerHTML = '<div class="alert alert-danger">Error loading comments. Please try again.</div>';
+                }
+            }
+
+            // Function to moderate comments
+            window.moderateComment = async function(commentId, status, type) {
+                try {
+                    const response = await fetch('moderate_comment.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: `comment_id=${commentId}&status=${status}&username=${sessionStorage.getItem('username')}&type=${type}`
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        alert('Comment moderated successfully!');
+                        loadPendingComments();
+                    } else {
+                        alert('Error: ' + result.message);
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('An error occurred while moderating the comment.');
+                }
+            };
+
+            // Function to validate image path
+            function validateImagePath(input) {
+                // Remove leading slash if exists
+                let path = input.value.replace(/^\//, '');
+                
+                // If path doesn't start with Mekanlar/, add it
+                if (!path.startsWith('Mekanlar/')) {
+                    path = 'Mekanlar/' + path;
+                }
+
+                // Add .jpg extension if no extension is present
+                if (!path.match(/\.(jpg|jpeg|png|gif)$/i)) {
+                    path += '.jpg';
+                }
+                
+                // Replace spaces and special characters with underscores
+                path = path.replace(/[()\s]/g, '_');
+                
+                input.value = path;
+                
+                // Show preview
+                const preview = input.parentElement.querySelector('#imagePreview img');
+                preview.src = path;
+                preview.style.display = 'block';
+                
+                // Check if image exists
+                fetch(path)
+                    .then(response => {
+                        if (!response.ok) {
+                            preview.style.border = '2px solid red';
+                            input.setCustomValidity('Image not found. Please check the path.');
+                            console.error('Image not found:', path);
+                        } else {
+                            preview.style.border = '2px solid green';
+                            input.setCustomValidity('');
+                            console.log('Image found:', path);
+                        }
+                    })
+                    .catch((error) => {
+                        preview.style.border = '2px solid red';
+                        input.setCustomValidity('Image not found. Please check the path.');
+                        console.error('Error loading image:', path, error);
+                    });
+            }
+
+            // Function to load categories
+            async function loadCategories() {
+                try {
+                    const response = await fetch('get_places.php');
+                    const result = await response.json();
+                    
+                    if (result.status === 'error') {
+                        throw new Error(result.message);
+                    }
+                    
+                    const placeCategory = document.getElementById('place_category');
+                    
+                    // Clear existing options except the first one
+                    placeCategory.innerHTML = '<option value="">Choose a category...</option>';
+                    
+                    // Add categories to dropdown
+                    if (result.categories && result.categories.length > 0) {
+                        result.categories.forEach(category => {
+                            const option = document.createElement('option');
+                            option.value = category;
+                            option.textContent = category;
+                            placeCategory.appendChild(option);
+                        });
+                    }
+                } catch (error) {
+                    console.error('Error loading categories:', error);
+                    alert('Error loading categories: ' + error.message);
+                }
+            }
+
+            // Handle place category selection
+            document.getElementById('place_category').addEventListener('change', function() {
+                const category = this.value;
+                if (category) {
+                    loadPlaces(category);
+                } else {
+                    document.getElementById('placesList').innerHTML = '<div class="alert alert-info">Please select a category to view places.</div>';
+                }
+            });
+
+            // Function to load places
+            async function loadPlaces(category) {
+                try {
+                    const placesList = document.getElementById('placesList');
+                    placesList.innerHTML = '<div class="text-center"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div></div>';
+
+                    const response = await fetch(`get_places.php${category ? '?category=' + encodeURIComponent(category) : ''}`);
+                    const result = await response.json();
+                    
+                    if (result.status === 'error') {
+                        throw new Error(result.message);
+                    }
+                    
+                    // Clear places list
+                    placesList.innerHTML = '';
+                    
+                    // If we have places data, display them
+                    if (result.data && result.data.length > 0) {
+                        result.data.forEach(place => {
+                            const placeItem = document.createElement('div');
+                            placeItem.className = 'card mb-3';
+                            placeItem.innerHTML = `
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <img src="${place.mekan_resim}" alt="${place.mekan_adi}" class="img-fluid rounded" 
+                                                 onerror="this.src='images/placeholder.jpg'">
+                                        </div>
+                                        <div class="col-md-9">
+                                            <h5 class="card-title">${place.mekan_adi}</h5>
+                                            <p class="card-text">${place.mekan_aciklama}</p>
+                                            <p class="card-text"><small class="text-muted">Location: ${place.mekan_konum}</small></p>
+                                            <div class="btn-group">
+                                                <button class="btn btn-primary btn-sm edit-place" data-id="${place.mekan_id}">Edit</button>
+                                                <button class="btn btn-danger btn-sm delete-place" data-id="${place.mekan_id}">Delete</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                            placesList.appendChild(placeItem);
+                        });
+                        
+                        // Add event listeners for edit and delete buttons
+                        document.querySelectorAll('.edit-place').forEach(btn => {
+                            btn.addEventListener('click', function() {
+                                const id = this.getAttribute('data-id');
+                                editPlace(id);
+                            });
+                        });
+                        
+                        document.querySelectorAll('.delete-place').forEach(btn => {
+                            btn.addEventListener('click', function() {
+                                const id = this.getAttribute('data-id');
+                                deletePlace(id);
+                            });
+                        });
+                    } else {
+                        placesList.innerHTML = '<div class="alert alert-info">No places found in this category.</div>';
+                    }
+                } catch (error) {
+                    console.error('Error loading places:', error);
+                    const placesList = document.getElementById('placesList');
+                    placesList.innerHTML = '<div class="alert alert-danger">Error loading places: ' + error.message + '</div>';
+                }
+            }
+
+            // Function to delete place
+            async function deletePlace(id) {
+                if (confirm('Are you sure you want to delete this place?')) {
+                    try {
+                        const formData = new FormData();
+                        formData.append('place_id', id);
+                        formData.append('username', sessionStorage.getItem('username'));
+                        
+                        const response = await fetch('delete_place.php', {
+                            method: 'POST',
+                            body: formData
+                        });
+                        
+                        const result = await response.json();
+                        
+                        if (result.status === 'success') {
+                            alert('Place deleted successfully!');
+                            const category = document.getElementById('place_category').value;
+                            loadPlaces(category); // Reload places after deletion
+                        } else {
+                            alert('Error: ' + result.message);
+                        }
+                    } catch (error) {
+                        console.error('Error:', error);
+                        alert('An error occurred while deleting the place.');
+                    }
+                }
+            }
+
+            // Function to edit place
+            async function editPlace(id) {
+                try {
+                    console.log('Fetching place details for ID:', id);
+                    const response = await fetch(`get_place.php?id=${id}`);
+                    console.log('Response status:', response.status);
+                    
+                    const responseText = await response.text();
+                    console.log('Raw response:', responseText);
+                    
+                    let result;
+                    try {
+                        result = JSON.parse(responseText);
+                    } catch (e) {
+                        console.error('JSON parse error:', e);
+                        throw new Error('Invalid JSON response from server');
+                    }
+                    
+                    if (result.status === 'error') {
+                        throw new Error(result.message);
+                    }
+                    
+                    if (!result.data) {
+                        throw new Error('No place data received');
+                    }
+                    
+                    const place = result.data;
+                    console.log('Place data:', place);
+                    
+                    // Create and show edit modal
+                    const modal = document.createElement('div');
+                    modal.className = 'modal fade';
+                    modal.innerHTML = `
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Edit Place</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <form id="editPlaceForm">
+                                        <input type="hidden" name="place_id" value="${place.mekan_id}">
+                                        <div class="mb-3">
+                                            <label class="form-label">Place Name</label>
+                                            <input type="text" class="form-control" name="place_name" value="${place.mekan_adi || ''}" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Category</label>
+                                            <select class="form-select" name="place_category" required>
+                                                <option value="">Choose a category...</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Image</label>
+                                            <input type="text" class="form-control" name="place_image" value="${place.mekan_resim || ''}" required>
+                                            <small class="text-muted">Enter the image path (e.g., Mekanlar/restaurants/place.jpg)</small>
+                                            <div id="imagePreview" class="mt-2">
+                                                <img src="${place.mekan_resim || ''}" alt="Preview" class="img-fluid" style="max-height: 200px;">
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Description</label>
+                                            <textarea class="form-control" name="place_description" rows="3" required>${place.mekan_aciklama || ''}</textarea>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Location</label>
+                                            <input type="text" class="form-control" name="place_location" value="${place.mekan_konum || ''}" required>
+                                        </div>
+                                    </form>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                    <button type="button" class="btn btn-primary" id="submitEditBtn">Save Changes</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    document.body.appendChild(modal);
+                    const modalInstance = new bootstrap.Modal(modal);
+                    modalInstance.show();
+                    
+                    // Load categories into the dropdown
+                    const categorySelect = modal.querySelector('select[name="place_category"]');
+                    const categoriesResponse = await fetch('get_places.php');
+                    const categoriesResult = await categoriesResponse.json();
+                    
+                    if (categoriesResult.categories) {
+                        categoriesResult.categories.forEach(category => {
+                            const option = document.createElement('option');
+                            option.value = category;
+                            option.textContent = category;
+                            if (category === place.kategori) {
+                                option.selected = true;
+                            }
+                            categorySelect.appendChild(option);
+                        });
+                    }
+                    
+                    // Handle image preview
+                    const imageInput = modal.querySelector('input[name="place_image"]');
+                    imageInput.addEventListener('change', function() {
+                        const preview = modal.querySelector('#imagePreview img');
+                        preview.src = this.value;
+                    });
+                    
+                    // Handle form submission
+                    document.getElementById('submitEditBtn').addEventListener('click', async function() {
+                        const form = document.getElementById('editPlaceForm');
+                        const formData = new FormData(form);
+                        formData.append('username', sessionStorage.getItem('username'));
+                        
+                        try {
+                            const response = await fetch('update_place.php', {
+                                method: 'POST',
+                                body: formData
+                            });
+                            
+                            const result = await response.json();
+                            
+                            if (result.status === 'success') {
+                                alert('Place updated successfully!');
+                                modalInstance.hide();
+                                modal.remove();
+                                const category = document.getElementById('place_category').value;
+                                loadPlaces(category);
+                            } else {
+                                alert('Error: ' + result.message);
+                            }
+                        } catch (error) {
+                            console.error('Error:', error);
+                            alert('An error occurred while updating the place.');
+                        }
+                    });
+                    
+                    // Clean up modal when hidden
+                    modal.addEventListener('hidden.bs.modal', function() {
+                        modal.remove();
+                    });
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('Error loading place details: ' + error.message);
+                }
+            }
+
+            // Function to load users
+            async function loadUsers() {
+                try {
+                    const username = sessionStorage.getItem('username');
+                    if (!username || username !== 'jax') {
+                        throw new Error('Unauthorized access');
+                    }
+
+                    const response = await fetch('get_users.php', {
+                        headers: {
+                            'X-Username': username
+                        }
+                    });
+                    const result = await response.json();
+                    
+                    if (result.status === 'error') {
+                        throw new Error(result.message);
+                    }
+                    
+                    const usersList = document.getElementById('usersList');
+                    usersList.innerHTML = '';
+                    
+                    if (result.data && result.data.length > 0) {
+                        result.data.forEach(user => {
+                            const row = document.createElement('tr');
+                            row.innerHTML = `
+                                <td>${user.kullanici_id}</td>
+                                <td>${user.kullanici_adi}</td>
+                                <td>${user.e_posta}</td>
+                                <td>
+                                    <button class="btn btn-sm btn-danger delete-user-btn" data-id="${user.kullanici_id}">Delete</button>
+                                </td>
+                            `;
+                            usersList.appendChild(row);
+                        });
+
+                        // Add event listeners for delete buttons
+                        document.querySelectorAll('.delete-user-btn').forEach(btn => {
+                            btn.addEventListener('click', function() {
+                                const userId = this.getAttribute('data-id');
+                                deleteUser(userId);
+                            });
+                        });
+                    } else {
+                        usersList.innerHTML = '<tr><td colspan="4" class="text-center">No users found</td></tr>';
+                    }
+                } catch (error) {
+                    console.error('Error loading users:', error);
+                    const usersList = document.getElementById('usersList');
+                    usersList.innerHTML = '<tr><td colspan="4" class="text-center text-danger">Error loading users: ' + error.message + '</td></tr>';
+                }
+            }
+
+            // Function to delete user
+            async function deleteUser(userId) {
+                if (confirm('Are you sure you want to delete this user? This action cannot be undone.')) {
+                    try {
+                        const formData = new FormData();
+                        formData.append('user_id', userId);
+                        
+                        const response = await fetch('delete_user.php', {
+                            method: 'POST',
+                            body: formData
+                        });
+                        
+                        const result = await response.json();
+                        
+                        if (result.status === 'success') {
+                            alert('User deleted successfully!');
+                            loadUsers(); // Reload the users list
+                        } else {
+                            alert('Error: ' + result.message);
+                        }
+                    } catch (error) {
+                        console.error('Error:', error);
+                        alert('An error occurred while deleting the user.');
+                    }
+                }
+            }
+
+            // Function to load approved comments
+            async function loadApprovedComments() {
+                try {
+                    const response = await fetch('get_approved_comments.php');
+                    const comments = await response.json();
+                    
+                    const approvedComments = document.getElementById('approved-comments');
+                    approvedComments.innerHTML = '';
+                    
+                    if (comments.length > 0) {
+                        comments.forEach(comment => {
+                            const commentElement = createCommentElement(comment);
+                            approvedComments.appendChild(commentElement);
+                        });
+                    } else {
+                        approvedComments.innerHTML = '<div class="alert alert-info">No approved comments found.</div>';
+                    }
+                } catch (error) {
+                    console.error('Error loading approved comments:', error);
+                    alert('Error loading approved comments. Please check the console for details.');
+                }
+            }
+
+            // Function to load comment replies
+            async function loadCommentReplies() {
+                try {
+                    const response = await fetch('get_comment_replies.php');
+                    const replies = await response.json();
+                    
+                    const commentReplies = document.getElementById('comment-replies');
+                    commentReplies.innerHTML = '';
+                    
+                    if (replies.length > 0) {
+                        replies.forEach(reply => {
+                            const replyElement = createReplyElement(reply);
+                            commentReplies.appendChild(replyElement);
+                        });
+                    } else {
+                        commentReplies.innerHTML = '<div class="alert alert-info">No comment replies found.</div>';
+                    }
+                } catch (error) {
+                    console.error('Error loading comment replies:', error);
+                    alert('Error loading comment replies. Please check the console for details.');
+                }
+            }
+
+            // Function to create reply element
+            function createReplyElement(reply) {
+                const div = document.createElement('div');
+                div.className = 'card mb-3';
+                div.innerHTML = `
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="card-title mb-0">Reply to Comment #${reply.yorum_id}</h5>
+                            <div class="btn-group">
+                                <button class="btn btn-sm btn-success" onclick="approveReply(${reply.yanit_id})">Approve</button>
+                                <button class="btn btn-sm btn-danger" onclick="rejectReply(${reply.yanit_id})">Reject</button>
+                            </div>
+                        </div>
+                        <p class="card-text">${reply.yanit_metni}</p>
+                        <small class="text-muted">By: ${reply.kullanici_adi} on ${new Date(reply.tarih).toLocaleString()}</small>
+                    </div>
+                `;
+                return div;
+            }
+
+            // Function to approve reply
+            async function approveReply(replyId) {
+                try {
+                    const response = await fetch('approve_reply.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: `reply_id=${replyId}`
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (result.status === 'success') {
+                        alert('Reply approved successfully!');
+                        loadCommentReplies();
+                    } else {
+                        alert('Error: ' + result.message);
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('An error occurred while approving the reply.');
+                }
+            }
+
+            // Function to reject reply
+            async function rejectReply(replyId) {
+                if (confirm('Are you sure you want to reject this reply?')) {
+                    try {
+                        const response = await fetch('reject_reply.php', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded',
+                            },
+                            body: `reply_id=${replyId}`
+                        });
+                        
+                        const result = await response.json();
+                        
+                        if (result.status === 'success') {
+                            alert('Reply rejected successfully!');
+                            loadCommentReplies();
+                        } else {
+                            alert('Error: ' + result.message);
+                        }
+                    } catch (error) {
+                        console.error('Error:', error);
+                        alert('An error occurred while rejecting the reply.');
+                    }
+                }
+            }
+
+            // Function to show add place modal
+            function showAddPlaceModal() {
+                const modal = document.createElement('div');
+                modal.className = 'modal fade';
+                modal.innerHTML = `
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Add New Place</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form id="addPlaceForm">
+                                    <div class="mb-3">
+                                        <label class="form-label">Place Name</label>
+                                        <input type="text" class="form-control" name="place_name" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Category</label>
+                                        <select class="form-select" name="place_category" required>
+                                            <option value="">Choose a category...</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Image</label>
+                                        <input type="text" class="form-control" name="place_image" required>
+                                        <small class="text-muted">Enter the image path (e.g., Mekanlar/restaurants/place.jpg)</small>
+                                        <div id="imagePreview" class="mt-2">
+                                            <img src="" alt="Preview" class="img-fluid" style="max-height: 200px;">
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Description</label>
+                                        <textarea class="form-control" name="place_description" rows="3" required></textarea>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Location</label>
+                                        <input type="text" class="form-control" name="place_location" required>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                <button type="button" class="btn btn-primary" id="submitAddBtn">Add Place</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+                const modalInstance = new bootstrap.Modal(modal);
+                modalInstance.show();
+                
+                // Load categories into the dropdown
+                const categorySelect = modal.querySelector('select[name="place_category"]');
+                fetch('get_places.php')
+                    .then(response => response.json())
+                    .then(result => {
+                        if (result.categories) {
+                            result.categories.forEach(category => {
+                                const option = document.createElement('option');
+                                option.value = category;
+                                option.textContent = category;
+                                categorySelect.appendChild(option);
+                            });
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error loading categories:', error);
+                        alert('Error loading categories. Please try again.');
+                    });
+                
+                // Handle image preview
+                const imageInput = modal.querySelector('input[name="place_image"]');
+                imageInput.addEventListener('change', function() {
+                    const preview = modal.querySelector('#imagePreview img');
+                    preview.src = this.value;
+                });
+                
+                // Handle form submission
+                document.getElementById('submitAddBtn').addEventListener('click', async function() {
+                    const form = document.getElementById('addPlaceForm');
+                    const formData = new FormData(form);
+                    formData.append('username', sessionStorage.getItem('username'));
+                    
+                    try {
+                        const response = await fetch('add_place.php', {
+                            method: 'POST',
+                            body: formData
+                        });
+                        
+                        const result = await response.json();
+                        
+                        if (result.status === 'success') {
+                            alert('Place added successfully!');
+                            modalInstance.hide();
+                            modal.remove();
+                            const category = document.getElementById('place_category').value;
+                            loadPlaces(category);
+                        } else {
+                            alert('Error: ' + result.message);
+                        }
+                    } catch (error) {
+                        console.error('Error:', error);
+                        alert('An error occurred while adding the place.');
+                    }
+                });
+                
+                // Clean up modal when hidden
+                modal.addEventListener('hidden.bs.modal', function() {
+                    modal.remove();
+                });
+            }
+
+            // Add event listener for Add New Place button
+            document.getElementById('addPlaceBtn').addEventListener('click', function() {
+                showAddPlaceModal();
+            });
+
+            // Function to load things to do items
+            async function loadThingsToDo() {
+                try {
+                    const response = await fetch('get_things_to_do.php');
+                    const result = await response.json();
+                    
+                    if (result.status === 'error') {
+                        throw new Error(result.message);
+                    }
+                    
+                    const thingsList = document.getElementById('thingsList');
+                    thingsList.innerHTML = '';
+                    
+                    if (result.data && result.data.length > 0) {
+                        result.data.forEach(item => {
+                            const thingItem = document.createElement('div');
+                            thingItem.className = 'card mb-3';
+                            thingItem.innerHTML = `
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <img src="${item.mekan_resim}" alt="${item.baslik}" 
+                                                 class="img-fluid rounded" 
+                                                 style="width: 100%; height: 200px; object-fit: cover;"
+                                                 onerror="this.onerror=null; this.src='images/placeholder.jpg';">
+                                        </div>
+                                        <div class="col-md-9">
+                                            <h5 class="card-title">${item.baslik}</h5>
+                                            <p class="card-text">${item.mekan_aciklama}</p>
+                                            <div class="btn-group">
+                                                <button class="btn btn-primary btn-sm edit-thing" data-id="${item.id}">Edit</button>
+                                                <button class="btn btn-danger btn-sm delete-thing" data-id="${item.id}">Delete</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                            thingsList.appendChild(thingItem);
+                        });
+                        
+                        // Add event listeners for edit and delete buttons
+                        document.querySelectorAll('.edit-thing').forEach(btn => {
+                            btn.addEventListener('click', function() {
+                                const id = this.getAttribute('data-id');
+                                editThing(id);
+                            });
+                        });
+                        
+                        document.querySelectorAll('.delete-thing').forEach(btn => {
+                            btn.addEventListener('click', function() {
+                                const id = this.getAttribute('data-id');
+                                deleteThing(id);
+                            });
+                        });
+                    } else {
+                        thingsList.innerHTML = '<div class="alert alert-info">No activities found.</div>';
+                    }
+                } catch (error) {
+                    console.error('Error loading things to do:', error);
+                    const thingsList = document.getElementById('thingsList');
+                    thingsList.innerHTML = '<div class="alert alert-danger">Error loading activities: ' + error.message + '</div>';
+                }
+            }
+
+            // Function to edit thing
+            async function editThing(id) {
+                try {
+                    const response = await fetch(`get_thing.php?id=${id}`);
+                    const result = await response.json();
+                    
+                    if (result.status === 'error') {
+                        throw new Error(result.message);
+                    }
+                    
+                    const thing = result.data;
+                    
+                    // Create and show edit modal
+                    const modal = document.createElement('div');
+                    modal.className = 'modal fade';
+                    modal.innerHTML = `
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Edit Activity</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <form id="editThingForm">
+                                        <input type="hidden" name="thing_id" value="${thing.id}">
+                                        <div class="mb-3">
+                                            <label class="form-label">Title</label>
+                                            <input type="text" class="form-control" name="thing_title" value="${thing.baslik}" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Image Path</label>
+                                            <input type="text" class="form-control" name="thing_image" value="${thing.mekan_resim}" required
+                                                   onchange="validateImagePath(this)">
+                                            <small class="text-muted">Enter the image path relative to Mekanlar/ (e.g., indir_1.jpg)</small>
+                                            <div id="imagePreview" class="mt-2">
+                                                <img src="${thing.mekan_resim}" alt="Preview" class="img-fluid" style="max-height: 200px;">
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Description</label>
+                                            <textarea class="form-control" name="thing_description" rows="3" required>${thing.mekan_aciklama}</textarea>
+                                        </div>
+                                    </form>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                    <button type="button" class="btn btn-primary" id="submitEditThingBtn">Save Changes</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    document.body.appendChild(modal);
+                    const modalInstance = new bootstrap.Modal(modal);
+                    modalInstance.show();
+                    
+                    // Handle image preview
+                    const imageInput = modal.querySelector('input[name="thing_image"]');
+                    imageInput.addEventListener('change', function() {
+                        validateImagePath(this);
+                    });
+                    
+                    // Handle form submission
+                    document.getElementById('submitEditThingBtn').addEventListener('click', async function() {
+                        const form = document.getElementById('editThingForm');
+                        const formData = new FormData(form);
+                        
+                        // Ensure image path starts with Mekanlar/
+                        let imagePath = formData.get('thing_image');
+                        if (!imagePath.startsWith('Mekanlar/')) {
+                            imagePath = 'Mekanlar/' + imagePath;
+                            formData.set('thing_image', imagePath);
+                        }
+                        
+                        formData.append('username', sessionStorage.getItem('username'));
+                        
+                        try {
+                            const response = await fetch('update_thing.php', {
+                                method: 'POST',
+                                body: formData
+                            });
+                            
+                            const result = await response.json();
+                            
+                            if (result.status === 'success') {
+                                alert('Activity updated successfully!');
+                                modalInstance.hide();
+                                modal.remove();
+                                loadThingsToDo();
+                            } else {
+                                alert('Error: ' + result.message);
+                            }
+                        } catch (error) {
+                            console.error('Error:', error);
+                            alert('An error occurred while updating the activity.');
+                        }
+                    });
+                    
+                    // Clean up modal when hidden
+                    modal.addEventListener('hidden.bs.modal', function() {
+                        modal.remove();
+                    });
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('Error loading activity details: ' + error.message);
+                }
+            }
+
+            // Function to delete thing
+            async function deleteThing(id) {
+                if (confirm('Are you sure you want to delete this activity?')) {
+                    try {
+                        const response = await fetch('delete_thing.php', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded',
+                            },
+                            body: `thing_id=${id}`
+                        });
+                        
+                        const result = await response.json();
+                        
+                        if (result.status === 'success') {
+                            alert('Activity deleted successfully!');
+                            loadThingsToDo();
+                        } else {
+                            alert('Error: ' + result.message);
+                        }
+                    } catch (error) {
+                        console.error('Error:', error);
+                        alert('An error occurred while deleting the activity.');
+                    }
+                }
+            }
+
+            // Function to show add thing modal
+            function showAddThingModal() {
+                const modal = document.createElement('div');
+                modal.className = 'modal fade';
+                modal.innerHTML = `
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Add New Activity</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form id="addThingForm">
+                                    <div class="mb-3">
+                                        <label class="form-label">Title</label>
+                                        <input type="text" class="form-control" name="thing_title" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Image Path</label>
+                                        <input type="text" class="form-control" name="thing_image" required 
+                                               onchange="validateImagePath(this)">
+                                        <small class="text-muted">Enter the image path relative to Mekanlar/ (e.g., indir_1.jpg)</small>
+                                        <div id="imagePreview" class="mt-2">
+                                            <img src="" alt="Preview" class="img-fluid" style="max-height: 200px;">
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Description</label>
+                                        <textarea class="form-control" name="thing_description" rows="3" required></textarea>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                <button type="button" class="btn btn-primary" id="submitAddThingBtn">Add Activity</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+                const modalInstance = new bootstrap.Modal(modal);
+                modalInstance.show();
+                
+                // Handle image preview
+                const imageInput = modal.querySelector('input[name="thing_image"]');
+                imageInput.addEventListener('change', function() {
+                    validateImagePath(this);
+                });
+                
+                // Handle form submission
+                document.getElementById('submitAddThingBtn').addEventListener('click', async function() {
+                    const form = document.getElementById('addThingForm');
+                    const formData = new FormData(form);
+                    
+                    // Ensure image path starts with Mekanlar/
+                    let imagePath = formData.get('thing_image');
+                    if (!imagePath.startsWith('Mekanlar/')) {
+                        imagePath = 'Mekanlar/' + imagePath;
+                        formData.set('thing_image', imagePath);
+                    }
+                    
+                    formData.append('username', sessionStorage.getItem('username'));
+                    
+                    try {
+                        const response = await fetch('add_thing.php', {
+                            method: 'POST',
+                            body: formData
+                        });
+                        
+                        const result = await response.json();
+                        
+                        if (result.status === 'success') {
+                            alert('Activity added successfully!');
+                            modalInstance.hide();
+                            modal.remove();
+                            loadThingsToDo();
+                        } else {
+                            alert('Error: ' + result.message);
+                        }
+                    } catch (error) {
+                        console.error('Error:', error);
+                        alert('An error occurred while adding the activity.');
+                    }
+                });
+                
+                // Clean up modal when hidden
+                modal.addEventListener('hidden.bs.modal', function() {
+                    modal.remove();
+                });
+            }
+
+            // Add event listener for Add New Activity button
+            document.getElementById('addThingBtn').addEventListener('click', function() {
+                showAddThingModal();
+            });
+        });
+    </script>
+</body>
+</html>

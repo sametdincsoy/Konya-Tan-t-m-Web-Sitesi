@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="Login to KonyaGuide" />
+        <meta name="author" content="" />
+        <title>Login - KonyaGuide</title>
+        <!-- Favicon-->
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <!-- Bootstrap icons-->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
+        <!-- Core theme CSS (includes Bootstrap)-->
+        <link href="css/styles.css" rel="stylesheet" />
+</head>
+    <body class="d-flex flex-column">
+        <main class="flex-shrink-0">
+            <!-- Navigation-->
+            <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+                <div class="container px-5">
+                    <a class="navbar-brand" href="index.html">KonyaGuide</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                            <li class="nav-item"><a class="nav-link" href="about.html">Things to do</a></li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="discoverDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Discover</a>
+                                <ul class="dropdown-menu" aria-labelledby="discoverDropdown">
+                                    <li><a class="dropdown-item" href="shopping-malls.php">Shopping Malls</a></li>
+                                    <li><a class="dropdown-item" href="lakes.php">Lakes</a></li>
+                                    <li><a class="dropdown-item" href="baths.php">Baths</a></li>
+                                    
+                                    <li><a class="dropdown-item" href="hospitals.php">Hospitals</a></li>
+                                    <li><a class="dropdown-item" href="churches.php">Churches</a></li>
+                                    <li><a class="dropdown-item" href="libraries.php">Libraries</a></li>
+                                    <li><a class="dropdown-item" href="caves.php">Caves</a></li>
+                                    <li><a class="dropdown-item" href="museums.php">Museums</a></li>
+                                    <li><a class="dropdown-item" href="bus-terminals.php">Bus Terminals</a></li>
+                                    
+                            
+                                    <li><a class="dropdown-item" href="parks.php">Parks</a></li>
+                                    
+                                    
+                                    <li><a class="dropdown-item" href="mosques.php">Mosques</a></li>>
+                                </ul>
+                            </li>
+                            <li class="nav-item"><a class="nav-link" href="cuisine.html">Cuisine</a></li>
+                            <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+                            <li class="nav-item"><a class="nav-link" href="blog.php">Blog</a></li>
+                        </ul>
+                        <!-- Login & Register Buttons -->
+                        <div class="ms-3" id="auth-buttons">
+                            <a href="login.html" class="btn btn-success me-2" id="login-btn">Login</a>
+                            <a href="register.html" class="btn btn-success" id="register-btn">Register</a>
+                        </div>
+                        <!-- Profile & Logout Buttons (hidden by default) -->
+                        <div class="ms-3 d-none" id="user-buttons">
+                            <a href="profile.html" class="btn btn-success me-2" id="profile-btn">Profile</a>
+                            <a href="#" class="btn btn-danger" id="logout-btn">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Login Form -->
+            <div class="container px-5 my-5">
+                <div class="row justify-content-center">
+                    <div class="col-lg-6">
+                        <div class="card shadow-lg border-0 rounded-lg">
+                            <div class="card-header">
+                                <h3 class="text-center font-weight-light my-4">Login</h3>
+                            </div>
+                            <div class="card-body">
+                                <div id="error-message" class="alert alert-danger d-none" role="alert"></div>
+                                <form id="login-form">
+                                    <div class="form-floating mb-3">
+                                        <input class="form-control" id="username" name="kullanici_adi" type="text" placeholder="Username" required />
+                                        <label for="username">Username</label>
+                                    </div>
+                                    <div class="form-floating mb-3">
+                                        <input class="form-control" id="password" name="sifre" type="password" placeholder="Password" required />
+                                        <label for="password">Password</label>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-center mt-4 mb-0">
+                                        <button type="submit" class="btn btn-success">Login</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer-->
+        <footer class="bg-dark py-4 mt-auto">
+            <div class="container px-5">
+                <div class="row align-items-center justify-content-between flex-column flex-sm-row">
+                    <div class="col-auto"><div class="small m-0 text-white">Copyright &copy; KonyaGuide 2024</div></div>
+                    <div class="col-auto">
+                        <a class="link-light small" href="#!">Privacy</a>
+                        <span class="text-white mx-1">&middot;</span>
+                        <a class="link-light small" href="#!">Terms</a>
+                        <span class="text-white mx-1">&middot;</span>
+                        <a class="link-light small" href="#!">Contact</a>
+                    </div>
+        </div>
+    </div>
+        </footer>
+
+        <!-- Bootstrap core JS-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Core theme JS-->
+        <script src="js/scripts.js"></script>
+        <!-- Login Script -->
+        <script>
+            // Sayfa yüklendiğinde oturum durumunu kontrol et
+            document.addEventListener('DOMContentLoaded', function() {
+                updateAuthButtons();
+            });
+
+            // Oturum durumuna göre butonları güncelle
+            function updateAuthButtons() {
+                const isLoggedIn = sessionStorage.getItem('isLoggedIn') === 'true';
+                const authButtons = document.getElementById('auth-buttons');
+                const userButtons = document.getElementById('user-buttons');
+                
+                if (isLoggedIn) {
+                    authButtons.classList.add('d-none');
+                    userButtons.classList.remove('d-none');
+                } else {
+                    authButtons.classList.remove('d-none');
+                    userButtons.classList.add('d-none');
+                }
+            }
+
+            // Çıkış işlemi
+            document.getElementById('logout-btn').addEventListener('click', function(e) {
+                e.preventDefault();
+                sessionStorage.removeItem('isLoggedIn');
+                sessionStorage.removeItem('username');
+                updateAuthButtons();
+                window.location.href = 'index.html';
+            });
+
+            document.getElementById('login-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                
+                // Check for admin credentials
+                if (username === 'jax' && password === 'samet1907') {
+                    sessionStorage.setItem('isLoggedIn', 'true');
+                    sessionStorage.setItem('username', username);
+                    window.location.href = 'admin-panel.html';
+                    return;
+                }
+                
+                // Regular user login logic here
+                // AJAX isteği
+                fetch('process_login.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: 'kullanici_adi=' + encodeURIComponent(username) + '&sifre=' + encodeURIComponent(password)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Başarılı giriş
+                        sessionStorage.setItem('isLoggedIn', 'true');
+                        sessionStorage.setItem('username', username);
+                        sessionStorage.setItem('kullaniciId', data.kullanici_id);
+                        updateAuthButtons();
+                        window.location.href = 'index.html';
+                    } else {
+                        // Hata mesajı göster
+                        const errorMessage = document.getElementById('error-message');
+                        errorMessage.textContent = data.message || 'Geçersiz kullanıcı adı veya şifre';
+                        errorMessage.classList.remove('d-none');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    const errorMessage = document.getElementById('error-message');
+                    errorMessage.textContent = 'Bir hata oluştu. Lütfen daha sonra tekrar deneyin.';
+                    errorMessage.classList.remove('d-none');
+                });
+            });
+        </script>
+    </body>
+</html>

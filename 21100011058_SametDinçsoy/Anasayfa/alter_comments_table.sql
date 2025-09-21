@@ -1,0 +1,2 @@
+ALTER TABLE yorumlar ADD COLUMN status ENUM('pending', 'approved', 'rejected') DEFAULT 'pending';
+ALTER TABLE yorum_yanitlari ADD COLUMN status ENUM('pending', 'approved', 'rejected') DEFAULT 'pending'; 

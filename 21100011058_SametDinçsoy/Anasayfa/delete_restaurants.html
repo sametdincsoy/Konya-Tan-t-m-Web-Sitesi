@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Restaurants Category</title>
+</head>
+<body>
+    <script>
+        fetch('delete_restaurants_category.php')
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    alert('Restaurants category deleted successfully');
+                    window.location.href = 'admin-panel.html';
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(error => {
+                alert('Error: ' + error.message);
+            });
+    </script>
+</body>
+</html> 

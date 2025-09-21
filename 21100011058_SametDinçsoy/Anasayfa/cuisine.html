@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="Discover Konya's rich culinary heritage with 20 traditional dishes" />
+        <meta name="author" content="" />
+        <title>Konya Cuisine - Traditional Foods of Konya</title>
+        <!-- Favicon-->
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <!-- Bootstrap icons-->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
+        <!-- Core theme CSS (includes Bootstrap)-->
+        <link href="css/styles.css" rel="stylesheet" />
+        <style>
+            .food-card {
+                transition: transform 0.3s ease;
+                height: 100%;
+            }
+            .food-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            }
+            .food-img {
+                height: 200px;
+                object-fit: cover;
+            }
+            .section-header {
+                position: relative;
+                margin-bottom: 3rem;
+            }
+            .section-header:after {
+                content: "";
+                display: block;
+                width: 80px;
+                height: 3px;
+                background: #198754;
+                position: absolute;
+                bottom: -10px;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            .bg-cover {
+                background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1518983976-4f656bee35a6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+                background-size: cover;
+                background-position: center;
+                color: white;
+            }
+        </style>
+    </head>
+    <body class="d-flex flex-column">
+        <main class="flex-shrink-0">
+            <!-- Navigation-->
+            <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+                <div class="container px-5">
+                    <a class="navbar-brand" href="index.html">KonyaGuide</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                            <li class="nav-item"><a class="nav-link" href="about.php">Things to do</a></li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Discover
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="shopping-malls.php">Shopping Malls</a></li>
+                                    <li><a class="dropdown-item" href="lakes.php">Lakes</a></li>
+                                    <li><a class="dropdown-item" href="baths.php">Baths</a></li>
+                                    
+                                    <li><a class="dropdown-item" href="hospitals.php">Hospitals</a></li>
+                                    <li><a class="dropdown-item" href="churches.php">Churches</a></li>
+                                    <li><a class="dropdown-item" href="libraries.php">Libraries</a></li>
+                                    <li><a class="dropdown-item" href="caves.php">Caves</a></li>
+                                    <li><a class="dropdown-item" href="museums.php">Museums</a></li>
+                                    <li><a class="dropdown-item" href="bus-terminals.php">Bus Terminals</a></li>
+                
+                                    <li><a class="dropdown-item" href="parks.php">Parks</a></li>
+                                    
+                                    
+                                    <li><a class="dropdown-item" href="mosques.php">Mosques</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item"><a class="nav-link" href="cuisine.html">Cuisine</a></li>
+                            <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+                            <li class="nav-item"><a class="nav-link" href="blog.php">Blog</a></li>
+                        </ul>
+                        <!-- Login & Register Buttons -->
+                        <div class="ms-3" id="auth-buttons">
+                            <a href="login.html" class="btn btn-success me-2" id="login-btn">Login</a>
+                            <a href="register.html" class="btn btn-success" id="register-btn">Register</a>
+                        </div>
+                        <!-- Profile & Logout Buttons (hidden by default) -->
+                        <div class="ms-3 d-none" id="user-buttons">
+                            <a href="profile.html" class="btn btn-success me-2" id="profile-btn">Profile</a>
+                            <a href="admin-panel.html" class="btn btn-primary me-2 d-none" id="admin-btn">Admin Panel</a>
+                            <a href="#" class="btn btn-danger" id="logout-btn">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Hero Section -->
+            <header class="py-5 bg-cover">
+                <div class="container px-5">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8 col-xxl-6">
+                            <div class="text-center my-5">
+                                <h1 class="fw-bolder mb-3">Konya's Rich Culinary Heritage</h1>
+                                <p class="lead fw-normal text-white mb-4">Discover 20 traditional dishes that have been part of Konya's culture for centuries, blending Seljuk traditions with Anatolian flavors.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Food Gallery Section -->
+            <section class="py-5">
+                <div class="container px-5 my-5">
+                    <div class="text-center section-header">
+                        <h2 class="fw-bolder">Traditional Konya Dishes</h2>
+                    </div>
+                    <div class="row gx-5">
+                        <!-- Etli Ekmek -->
+                        <div class="col-lg-4 mb-5">
+                            <div class="card h-100 shadow border-0 food-card">
+                                <img class="card-img-top food-img" src="" alt="Etli Ekmek" />
+                                <div class="card-body p-4">
+                                    <div class="badge bg-primary bg-gradient rounded-pill mb-2">Main Course</div>
+                                    <h5 class="card-title mb-3">Etli Ekmek</h5>
+                                    <p class="card-text">A traditional flatbread topped with minced meat, onions, and tomatoes. This dish is a staple of Konya's cuisine and is often served during special occasions.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Tirit -->
+                        <div class="col-lg-4 mb-5">
+                            <div class="card h-100 shadow border-0 food-card">
+                                <img class="card-img-top food-img" src="" alt="Tirit" />
+                                <div class="card-body p-4">
+                                    <div class="badge bg-primary bg-gradient rounded-pill mb-2">Main Course</div>
+                                    <h5 class="card-title mb-3">Tirit</h5>
+                                    <p class="card-text">A hearty dish made with layers of flatbread soaked in meat broth, topped with shredded meat, yogurt, and garlic. This dish is particularly popular during winter months.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Bamya Çorbası -->
+                        <div class="col-lg-4 mb-5">
+                            <div class="card h-100 shadow border-0 food-card">
+                                <img class="card-img-top food-img" src="" alt="Bamya Çorbası" />
+                                <div class="card-body p-4">
+                                    <div class="badge bg-primary bg-gradient rounded-pill mb-2">Soup</div>
+                                    <h5 class="card-title mb-3">Bamya Çorbası</h5>
+                                    <p class="card-text">A traditional okra soup made with tomatoes, onions, and garlic. This soup is known for its unique texture and is often served as a starter.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Mevlana Böreği -->
+                        <div class="col-lg-4 mb-5">
+                            <div class="card h-100 shadow border-0 food-card">
+                                <img class="card-img-top food-img" src="" alt="Mevlana Böreği" />
+                                <div class="card-body p-4">
+                                    <div class="badge bg-primary bg-gradient rounded-pill mb-2">Pastry</div>
+                                    <h5 class="card-title mb-3">Mevlana Böreği</h5>
+                                    <p class="card-text">A special pastry named after the famous Sufi mystic Mevlana. It's made with thin layers of dough filled with cheese and herbs, then baked until golden brown.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Konya Mantısı -->
+                        <div class="col-lg-4 mb-5">
+                            <div class="card h-100 shadow border-0 food-card">
+                                <img class="card-img-top food-img" src="" alt="Konya Mantısı" />
+                                <div class="card-body p-4">
+                                    <div class="badge bg-primary bg-gradient rounded-pill mb-2">Main Course</div>
+                                    <h5 class="card-title mb-3">Konya Mantısı</h5>
+                                    <p class="card-text">A local version of Turkish dumplings, made with small pieces of dough filled with spiced ground meat, served with yogurt and garlic sauce.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Höşmerim -->
+                        <div class="col-lg-4 mb-5">
+                            <div class="card h-100 shadow border-0 food-card">
+                                <img class="card-img-top food-img" src="" alt="Höşmerim" />
+                                <div class="card-body p-4">
+                                    <div class="badge bg-primary bg-gradient rounded-pill mb-2">Dessert</div>
+                                    <h5 class="card-title mb-3">Höşmerim</h5>
+                                    <p class="card-text">A traditional dessert made with cheese, eggs, and semolina. This sweet treat is unique to Konya and is often served during special occasions.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer-->
+        <footer class="bg-dark py-4 mt-auto">
+            <div class="container px-5">
+                <div class="row align-items-center justify-content-between flex-column flex-sm-row">
+                    <div class="col-auto"><div class="small m-0 text-white">Copyright &copy; KonyaGuide 2024</div></div>
+                    <div class="col-auto">
+                        <a class="link-light small" href="#!">Privacy</a>
+                        <span class="text-white mx-1">&middot;</span>
+                        <a class="link-light small" href="#!">Terms</a>
+                        <span class="text-white mx-1">&middot;</span>
+                        <a class="link-light small" href="#!">Contact</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Bootstrap core JS-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Core theme JS-->
+        <script src="js/scripts.js"></script>
+        <!-- Auth Script -->
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                updateAuthButtons();
+                loadCuisineData();
+            });
+
+            function updateAuthButtons() {
+                const isLoggedIn = sessionStorage.getItem('isLoggedIn') === 'true';
+                const username = sessionStorage.getItem('username');
+                const authButtons = document.getElementById('auth-buttons');
+                const userButtons = document.getElementById('user-buttons');
+                const adminBtn = document.getElementById('admin-btn');
+                
+                if (isLoggedIn) {
+                    authButtons.classList.add('d-none');
+                    userButtons.classList.remove('d-none');
+                    if (username === 'jax') {
+                        adminBtn.classList.remove('d-none');
+                    } else {
+                        adminBtn.classList.add('d-none');
+                    }
+                } else {
+                    authButtons.classList.remove('d-none');
+                    userButtons.classList.add('d-none');
+                }
+            }
+
+            document.getElementById('logout-btn').addEventListener('click', function(e) {
+                e.preventDefault();
+                sessionStorage.removeItem('isLoggedIn');
+                sessionStorage.removeItem('username');
+                updateAuthButtons();
+                window.location.href = 'index.html';
+            });
+
+            async function loadCuisineData() {
+                try {
+                    const response = await fetch('get_cuisine_data.php');
+                    const data = await response.json();
+                    
+                    if (data.status === 'success') {
+                        const cuisineContainer = document.querySelector('.row.gx-5');
+                        if (cuisineContainer) {
+                            // Clear existing content
+                            cuisineContainer.innerHTML = '';
+                            
+                            // Add each cuisine item
+                            data.data.forEach(cuisine => {
+                                console.log('Processing cuisine item:', cuisine); // Debug log
+                                
+                                // Check if image path is valid
+                                let imageSrc = cuisine.yemek_resmi || 'images/placeholder-food.jpg';
+                                
+                                // If image path is empty or invalid, use a placeholder
+                                if (!imageSrc || imageSrc.trim() === '') {
+                                    imageSrc = 'images/placeholder-food.jpg';
+                                }
+                                
+                                // Remove any leading slashes from the path
+                                imageSrc = imageSrc.replace(/^\/+/, '');
+                                
+                                // Log the final image source for debugging
+                                console.log('Final image source:', imageSrc);
+                                
+                                const cuisineCard = `
+                                    <div class="col-lg-4 mb-5">
+                                        <div class="card h-100 shadow border-0 food-card">
+                                            <img class="card-img-top food-img" 
+                                                src="${imageSrc}" 
+                                                alt="${cuisine.yemek_adi || 'Konya Cuisine'}" 
+                                                onerror="this.onerror=null; this.src='images/placeholder-food.jpg'; console.log('Image failed to load:', this.src);" />
+                                            <div class="card-body p-4">
+                                                <div class="badge bg-primary bg-gradient rounded-pill mb-2">Konya Cuisine</div>
+                                                <h5 class="card-title mb-3">${cuisine.yemek_adi || 'Unnamed Dish'}</h5>
+                                                <p class="card-text mb-0">${cuisine.yemek_aciklama || 'No description available.'}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `;
+                                cuisineContainer.innerHTML += cuisineCard;
+                            });
+                        }
+                    } else {
+                        throw new Error(data.message || 'Failed to load cuisine data');
+                    }
+                } catch (error) {
+                    console.error('Error loading cuisine data:', error);
+                    // Display error message to user
+                    const cuisineContainer = document.querySelector('.row.gx-5');
+                    if (cuisineContainer) {
+                        cuisineContainer.innerHTML = `
+                            <div class="col-12 text-center">
+                                <div class="alert alert-danger" role="alert">
+                                    Error loading cuisine data. Please try again later.
+                                    <br>
+                                    <small>${error.message}</small>
+                                </div>
+                            </div>
+                        `;
+                    }
+                }
+            }
+        </script>
+    </body>
+</html>
